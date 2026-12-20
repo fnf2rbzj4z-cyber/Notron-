@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <title>Nortbear</title>
+    <link rel="icon" type="image/png" href="./assets/nex-logo.png">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="browser-shell">
+      <div class="tab-strip">
+        <div class="brand-mark" aria-hidden="true"><img src="./assets/nex-logo.png" alt=""></div>
+        <div class="tabs" id="tabs" role="tablist" aria-label="Onglets"></div>
+        <button class="new-tab icon-button" id="new-tab" title="Nouvel onglet (Ctrl+T)" aria-label="Nouvel onglet">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <span class="window-spacer" aria-hidden="true"></span>
+      </div>
+
+      <form class="navigation-bar" id="address-form">
+        <div class="navigation-actions">
+          <button class="icon-button" id="back" type="button" title="Précédent (Alt+←)" aria-label="Page précédente" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
+          </button>
+          <button class="icon-button" id="forward" type="button" title="Suivant (Alt+→)" aria-label="Page suivante" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
+          </button>
+          <button class="icon-button" id="reload" type="button" title="Actualiser (Ctrl+R)" aria-label="Actualiser">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.8-3L4 10M4 5v5h5M4 13a8 8 0 0 0 14.8 3L20 14m0 5v-5h-5"/></svg>
+          </button>
+        </div>
+        <label class="address-box" for="address">
+          <svg class="address-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <input id="address" type="text" autocomplete="off" spellcheck="false" placeholder="Rechercher sur Google ou saisir une adresse">
+          <button class="bookmark-button icon-button" id="bookmark" type="button" title="Ajouter aux favoris" aria-label="Ajouter aux favoris">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg>
+          </button>
+        </label>
+        <button class="menu-button icon-button" id="menu" type="button" title="À propos de Nortbear" aria-label="À propos de Nortbear">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+        </button>
+      </form>
+
+      <nav class="bookmarks-bar" id="bookmarks" aria-label="Favoris"></nav>
+      <div class="update-notice" id="update-notice" role="status" aria-live="polite" hidden>
+        <span class="update-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span id="update-message">Mise à jour disponible</span>
+        <button class="update-install" id="update-install" type="button" hidden>Installer</button>
+      </div>
+      <p class="status-message" id="status" role="status" aria-live="polite"></p>
+    </main>
+    <script src="./renderer.js"></script>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "name": "nortbear",
+  "productName": "Nortbear",
+  "version": "0.1.0",
+  "description": "Un navigateur web de bureau base sur Chromium",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis --x64"
+  },
+  "build": {
+    "appId": "com.nex.browser",
+    "productName": "Nortbear",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "index.html",
+      "renderer.js",
+      "styles.css",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/nex-logo.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "fnf2rbzj4z-cyber",
+      "repo": "Notron-"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "installerIcon": "assets/nex-logo.ico",
+      "uninstallerIcon": "assets/nex-logo.ico",
+      "installerHeaderIcon": "assets/nex-logo.ico"
+    },
+    "artifactName": "Nortbear-Setup-${version}.${ext}"
+  },
+  "keywords": ["browser", "chromium", "electron"],
+  "license": "MIT",
+  "dependencies": {
+    "electron-updater": "^6.6.2"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}
