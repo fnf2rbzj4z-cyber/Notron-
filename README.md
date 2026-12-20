@@ -1,6 +1,6 @@
 # Nortbear
 
-Nortbear is an early Windows desktop browser built with Electron and Chromium. It currently includes tabs, Google search, back/forward/reload controls, and locally stored favorites.
+Nortbear is an early Windows desktop browser built with Electron and Chromium. It currently includes tabs with website icons, Google search, back/forward/reload controls, and locally stored favorites.
 
 ## Run from source
 

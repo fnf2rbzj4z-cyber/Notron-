@@ -52,10 +52,11 @@ function getTab(id) {
 function getPublicState() {
   return {
     activeTabId,
-    tabs: [...tabs.values()].map(({ id, view, error }) => ({
+    tabs: [...tabs.values()].map(({ id, view, error, favicon }) => ({
       id,
       url: view.webContents.getURL() || DEFAULT_URL,
       title: view.webContents.getTitle() || 'Nouvel onglet',
+      favicon,
       loading: view.webContents.isLoading(),
       canGoBack: view.webContents.canGoBack(),
       canGoForward: view.webContents.canGoForward(),
@@ -131,7 +132,7 @@ function createTab(address = DEFAULT_URL) {
       webSecurity: true
     }
   });
-  const tab = { id, view, error: null };
+  const tab = { id, view, error: null, favicon: null };
   tabs.set(id, tab);
 
   view.webContents.setWindowOpenHandler(({ url }) => {
@@ -142,7 +143,20 @@ function createTab(address = DEFAULT_URL) {
     if (!isWebUrl(url)) event.preventDefault();
   });
 
-  for (const event of ['did-navigate', 'did-navigate-in-page', 'did-start-loading', 'did-stop-loading', 'page-title-updated']) {
+  view.webContents.on('did-start-loading', () => {
+    tab.favicon = null;
+    sendState();
+  });
+  view.webContents.on('page-favicon-updated', (_event, favicons) => {
+    tab.favicon = Array.isArray(favicons)
+      ? favicons.find((favicon) => (
+        typeof favicon === 'string'
+        && (/^https?:\/\//i.test(favicon) || /^data:image\//i.test(favicon))
+      )) || null
+      : null;
+    sendState();
+  });
+  for (const event of ['did-navigate', 'did-navigate-in-page', 'did-stop-loading', 'page-title-updated']) {
     view.webContents.on(event, sendState);
   }
   view.webContents.on('did-fail-load', (_event, code, description, url, isMainFrame) => {

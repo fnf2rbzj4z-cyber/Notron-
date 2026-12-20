@@ -55,7 +55,16 @@ function renderTabs() {
 
     const indicator = document.createElement('span');
     indicator.className = `tab-indicator${tab.loading ? ' loading' : ''}`;
-    indicator.textContent = 'N';
+    indicator.setAttribute('aria-hidden', 'true');
+    if (tab.favicon) {
+      indicator.classList.add('has-favicon');
+      const favicon = document.createElement('img');
+      favicon.src = tab.favicon;
+      favicon.alt = '';
+      indicator.append(favicon);
+    } else {
+      indicator.textContent = 'N';
+    }
 
     const title = document.createElement('span');
     title.className = 'tab-title';
