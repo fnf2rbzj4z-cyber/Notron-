@@ -1,6 +1,8 @@
 # Nortbear
 
-Nortbear is an early Windows desktop browser built with Electron and Chromium. It currently includes tabs with website icons, Google search, back/forward/reload controls, and locally stored favorites.
+Nortbear is an early Windows desktop browser built with Electron and Chromium. It includes tabs with website icons, Google search, back/forward/reload controls, and locally stored favorites.
+
+The three-dot menu opens in its own window and provides a visit history grouped by local date, per-day history deletion, private tabs, page zoom, fullscreen mode, and an option to clear cookies, cache, and site storage. Private tabs do not add visits to history and their session data is cleared when the last private tab closes.
 
 ## Run from source
 

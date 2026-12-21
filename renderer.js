@@ -12,31 +12,61 @@ const updateMessage = document.querySelector('#update-message');
 const updateInstallButton = document.querySelector('#update-install');
 
 let browserState = { activeTabId: null, tabs: [] };
-let bookmarks = loadBookmarks();
+let bookmarks = [];
 let noticeMessage = '';
 
-function loadBookmarks() {
+function loadLegacyBookmarks() {
   try {
     const saved = JSON.parse(localStorage.getItem('nex-browser-bookmarks') || '[]');
     return Array.isArray(saved)
       ? saved.filter((item) => item && typeof item.url === 'string' && typeof item.title === 'string')
       : [];
-  } catch {
-    noticeMessage = 'Les favoris enregistrés sont illisibles; ils seront recréés à mesure de vos ajouts.';
-    return [];
+  } catch (error) {
+    noticeMessage = `Les anciens favoris sont illisibles : ${error.message}`;
+    return null;
   }
 }
 
-function saveBookmarks(nextBookmarks) {
+async function saveBookmarks(nextBookmarks) {
   try {
-    localStorage.setItem('nex-browser-bookmarks', JSON.stringify(nextBookmarks));
+    const result = await window.nexBrowser.saveBookmarks(nextBookmarks);
+    bookmarks = result.items;
+    noticeMessage = result.error || '';
+    if (!result.error) localStorage.removeItem('nex-browser-bookmarks');
+    renderBookmarks();
+    renderTabs();
+    return !result.error;
   } catch (error) {
     noticeMessage = `Impossible d’enregistrer les favoris : ${error.message}`;
     renderTabs();
-    return;
+    return false;
   }
-  bookmarks = nextBookmarks;
-  renderBookmarks();
+}
+
+async function initializeBookmarks() {
+  try {
+    const result = await window.nexBrowser.getBookmarks();
+    bookmarks = result.items;
+    noticeMessage = result.error || '';
+    if (result.needsMigration) {
+      const legacyBookmarks = loadLegacyBookmarks();
+      if (!legacyBookmarks) {
+        renderBookmarks();
+        renderTabs();
+        return;
+      }
+      if (legacyBookmarks.length > 0) {
+        await saveBookmarks(legacyBookmarks);
+      } else {
+        localStorage.removeItem('nex-browser-bookmarks');
+      }
+    }
+    renderBookmarks();
+    renderTabs();
+  } catch (error) {
+    noticeMessage = `Impossible de charger les favoris : ${error.message}`;
+    renderTabs();
+  }
 }
 
 function getActiveTab() {
@@ -50,7 +80,7 @@ function renderTabs() {
     item.className = `tab${tab.id === browserState.activeTabId ? ' active' : ''}`;
     item.setAttribute('role', 'tab');
     item.setAttribute('aria-selected', String(tab.id === browserState.activeTabId));
-    item.title = tab.url;
+    item.title = `${tab.isPrivate ? 'Navigation privée · ' : ''}${tab.url}`;
     item.dataset.tabId = String(tab.id);
 
     const indicator = document.createElement('span');
@@ -68,7 +98,7 @@ function renderTabs() {
 
     const title = document.createElement('span');
     title.className = 'tab-title';
-    title.textContent = tab.title;
+    title.textContent = `${tab.isPrivate ? 'Privé · ' : ''}${tab.title}`;
 
     const close = document.createElement('button');
     close.className = 'tab-close';
@@ -141,7 +171,6 @@ function addOrRemoveBookmark() {
     nextBookmarks.push({ title: active.title, url: active.url });
   }
   saveBookmarks(nextBookmarks);
-  renderTabs();
 }
 
 tabsElement.addEventListener('click', (event) => {
@@ -164,9 +193,7 @@ document.querySelector('#forward').addEventListener('click', () => window.nexBro
 document.querySelector('#reload').addEventListener('click', () => window.nexBrowser.reload());
 bookmarkButton.addEventListener('click', addOrRemoveBookmark);
 updateInstallButton.addEventListener('click', () => window.nexBrowser.installUpdate());
-document.querySelector('#menu').addEventListener('click', () => {
-  statusElement.textContent = 'Nortbear · Version 0.1.0 · Propulsé par Chromium';
-});
+document.querySelector('#menu').addEventListener('click', () => window.nexBrowser.openMenu());
 
 document.addEventListener('keydown', (event) => {
   if (event.ctrlKey && event.key.toLowerCase() === 't') {
@@ -198,4 +225,4 @@ window.nexBrowser.getState().then((state) => {
   browserState = state;
   renderTabs();
 });
-renderBookmarks();
+initializeBookmarks();

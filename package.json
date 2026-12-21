@@ -1,7 +1,7 @@
 {
   "name": "nortbear",
   "productName": "Nortbear",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Un navigateur web de bureau base sur Chromium",
   "main": "main.cjs",
   "scripts": {
@@ -19,6 +19,9 @@
       "preload.cjs",
       "index.html",
       "renderer.js",
+      "menu.html",
+      "menu-renderer.js",
+      "menu.css",
       "styles.css",
       "assets/**/*",
       "package.json"
