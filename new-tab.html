@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nouvel onglet — Norton</title>
+    <link rel="stylesheet" href="./new-tab.css">
+  </head>
+  <body>
+    <main class="new-tab-page">
+      <header class="new-tab-top">
+        <div class="wordmark" aria-label="Norton">
+          <img src="./assets/nex-logo.png" alt="" class="wordmark-bear">
+          <span>Norton</span>
+        </div>
+        <nav class="top-actions" aria-label="Services">
+          <button class="top-icon" type="button" title="Applications" aria-label="Applications">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </button>
+          <button class="profile" type="button" title="Profil" aria-label="Profil">N</button>
+        </nav>
+      </header>
+
+      <section class="search-stage" aria-label="Recherche">
+        <div class="new-tab-logo" aria-label="Norton">
+          <span class="orbit orbit-blue"></span>
+          <span class="orbit orbit-red"></span>
+          <span class="orbit orbit-yellow"></span>
+          <span class="orbit orbit-green"></span>
+        </div>
+
+        <form class="search-box" id="search-form">
+          <button class="search-submit" type="submit" aria-label="Rechercher">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg>
+          </button>
+          <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Rechercher sur le Web">
+          <button class="voice-button" type="button" aria-label="Recherche vocale" title="Recherche vocale">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8"/></svg>
+          </button>
+        </form>
+
+        <nav class="shortcuts" aria-label="Raccourcis">
+          <a class="shortcut" href="https://www.youtube.com">
+            <span class="shortcut-icon youtube" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M21 8.2a3 3 0 0 0-2.1-2.1C17.1 5.6 12 5.6 12 5.6s-5.1 0-6.9.5A3 3 0 0 0 3 8.2a31 31 0 0 0-.4 3.8 31 31 0 0 0 .4 3.8 3 3 0 0 0 2.1 2.1c1.8.5 6.9.5 6.9.5s5.1 0 6.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8Z"/><path class="play" d="m10 9 5 3-5 3Z"/></svg>
+            </span>
+            <span>YouTube</span>
+          </a>
+          <a class="shortcut" href="https://mail.google.com">
+            <span class="shortcut-icon gmail" aria-hidden="true">M</span>
+            <span>Gmail</span>
+          </a>
+          <a class="shortcut" href="https://maps.google.com">
+            <span class="shortcut-icon maps" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 22s7-6.7 7-13a7 7 0 1 0-14 0c0 6.3 7 13 7 13Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            </span>
+            <span>Maps</span>
+          </a>
+          <a class="shortcut" href="https://drive.google.com">
+            <span class="shortcut-icon drive" aria-hidden="true">△</span>
+            <span>Drive</span>
+          </a>
+          <a class="shortcut" href="https://photos.google.com">
+            <span class="shortcut-icon photos" aria-hidden="true">P</span>
+            <span>Photos</span>
+          </a>
+          <button class="shortcut add-shortcut" type="button">
+            <span class="shortcut-icon add" aria-hidden="true">+</span>
+            <span>Ajouter un<br>raccourci</span>
+          </button>
+        </nav>
+      </section>
+
+      <footer class="new-tab-footer">
+        <button type="button" class="language-button" aria-label="Changer de langue">France⌄</button>
+        <nav aria-label="Informations">
+          <a href="https://policies.google.com/privacy">Confidentialité</a>
+          <a href="https://policies.google.com/terms">Conditions</a>
+          <button type="button">Paramètres</button>
+        </nav>
+      </footer>
+    </main>
+    <script src="./new-tab.js"></script>
+  </body>
+</html>

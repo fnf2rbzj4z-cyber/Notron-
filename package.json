@@ -1,7 +1,7 @@
 {
-  "name": "nortbear",
-  "productName": "Nortbear",
-  "version": "0.1.2",
+  "name": "norton",
+  "productName": "Norton",
+  "version": "0.1.3",
   "description": "Un navigateur web de bureau base sur Chromium",
   "main": "main.cjs",
   "scripts": {
@@ -9,8 +9,8 @@
     "dist:win": "electron-builder --win nsis --x64"
   },
   "build": {
-    "appId": "com.nex.browser",
-    "productName": "Nortbear",
+    "appId": "com.norton.browser",
+    "productName": "Norton",
     "directories": {
       "output": "release"
     },
@@ -22,6 +22,9 @@
       "menu.html",
       "menu-renderer.js",
       "menu.css",
+      "new-tab.html",
+      "new-tab.css",
+      "new-tab.js",
       "styles.css",
       "assets/**/*",
       "package.json"
@@ -49,7 +52,7 @@
       "uninstallerIcon": "assets/nex-logo.ico",
       "installerHeaderIcon": "assets/nex-logo.ico"
     },
-    "artifactName": "Nortbear-Setup-${version}.${ext}"
+    "artifactName": "Norton-Setup-${version}.${ext}"
   },
   "keywords": ["browser", "chromium", "electron"],
   "license": "MIT",

@@ -115,7 +115,12 @@ function renderTabs() {
 
   const active = getActiveTab();
   if (active) {
-    if (document.activeElement !== addressInput) addressInput.value = active.url;
+    if (document.activeElement !== addressInput) {
+      addressInput.value = active.isNewTab ? '' : active.url;
+      addressInput.placeholder = active.isNewTab
+        ? 'Rechercher sur le Web ou saisir une adresse'
+        : 'Rechercher sur Google ou saisir une adresse';
+    }
     backButton.disabled = !active.canGoBack;
     forwardButton.disabled = !active.canGoForward;
     bookmarkButton.classList.toggle('saved', bookmarks.some((item) => item.url === active.url));

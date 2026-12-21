@@ -10,11 +10,13 @@ const {
 const { autoUpdater } = require('electron-updater');
 const fs = require('node:fs');
 const path = require('node:path');
+const { pathToFileURL } = require('node:url');
 
 const CHROME_HEIGHT = 124;
 const UPDATE_NOTICE_HEIGHT = 34;
-const DEFAULT_URL = 'https://www.google.com';
-const PRIVATE_PARTITION = 'nortbear-private';
+const NEW_TAB_URL = 'norton://newtab';
+const DEFAULT_URL = NEW_TAB_URL;
+const PRIVATE_PARTITION = 'norton-private';
 const MAX_HISTORY_ENTRIES = 5000;
 const ZOOM_FACTORS = [0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2];
 const HISTORY_SESSION_ID = `${process.pid}-${Date.now()}`;
@@ -252,7 +254,7 @@ function openMenuWindow() {
   });
 
   menuWindow.loadFile(path.join(__dirname, 'menu.html')).catch((error) => {
-    console.error('Impossible d’ouvrir le menu de Nortbear :', error);
+    console.error('Impossible d’ouvrir le menu de Norton :', error);
     if (menuWindow && !menuWindow.isDestroyed()) menuWindow.close();
   });
   menuWindow.once('ready-to-show', () => {
@@ -296,6 +298,7 @@ function isWebUrl(value) {
 function normalizeAddress(input) {
   const value = input.trim();
   if (!value) return DEFAULT_URL;
+  if (value.toLowerCase() === NEW_TAB_URL) return NEW_TAB_URL;
 
   if (/^https?:\/\//i.test(value)) {
     return isWebUrl(value) ? value : null;
@@ -315,12 +318,13 @@ function getTab(id) {
 function getPublicState() {
   return {
     activeTabId,
-    tabs: [...tabs.values()].map(({ id, view, error, favicon, isPrivate }) => ({
+    tabs: [...tabs.values()].map(({ id, view, error, favicon, isPrivate, isNewTab }) => ({
       id,
-      url: view.webContents.getURL() || DEFAULT_URL,
+      url: isNewTab ? '' : (view.webContents.getURL() || DEFAULT_URL),
       title: view.webContents.getTitle() || 'Nouvel onglet',
       favicon,
       isPrivate,
+      isNewTab,
       loading: view.webContents.isLoading(),
       canGoBack: view.webContents.canGoBack(),
       canGoForward: view.webContents.canGoForward(),
@@ -371,6 +375,19 @@ function updateBrowserBounds() {
 }
 
 function navigateTab(tab, address) {
+  if (String(address || '').trim().toLowerCase() === NEW_TAB_URL) {
+    tab.error = null;
+    tab.isNewTab = true;
+    tab.favicon = pathToFileURL(path.join(__dirname, 'assets', 'nex-logo.png')).toString();
+    tab.view.webContents.loadFile(path.join(__dirname, 'new-tab.html')).catch((error) => {
+      tab.error = `Impossible d’ouvrir le nouvel onglet : ${error.message}`;
+      sendState();
+    });
+    sendState();
+    return;
+  }
+
+  tab.isNewTab = false;
   const url = normalizeAddress(address);
   if (!url) {
     tab.error = 'Adresse invalide. Les sites doivent utiliser HTTP ou HTTPS.';
@@ -397,7 +414,14 @@ function createTab(address = DEFAULT_URL, isPrivate = false) {
       webSecurity: true
     }
   });
-  const tab = { id, view, error: null, favicon: null, isPrivate };
+  const tab = {
+    id,
+    view,
+    error: null,
+    favicon: null,
+    isPrivate,
+    isNewTab: String(address || '').trim().toLowerCase() === NEW_TAB_URL
+  };
   tabs.set(id, tab);
 
   view.webContents.setWindowOpenHandler(({ url }) => {
@@ -405,14 +429,17 @@ function createTab(address = DEFAULT_URL, isPrivate = false) {
     return { action: 'deny' };
   });
   view.webContents.on('will-navigate', (event, url) => {
-    if (!isWebUrl(url)) event.preventDefault();
+    if (!isWebUrl(url) && !url.startsWith('file://')) event.preventDefault();
   });
 
   view.webContents.on('did-start-loading', () => {
-    tab.favicon = null;
+    tab.favicon = tab.isNewTab
+      ? pathToFileURL(path.join(__dirname, 'assets', 'nex-logo.png')).toString()
+      : null;
     sendState();
   });
   view.webContents.on('page-favicon-updated', (_event, favicons) => {
+    if (tab.isNewTab) return;
     tab.favicon = Array.isArray(favicons)
       ? favicons.find((favicon) => (
         typeof favicon === 'string'
@@ -422,6 +449,12 @@ function createTab(address = DEFAULT_URL, isPrivate = false) {
     sendState();
   });
   view.webContents.on('did-navigate', (_event, url) => {
+    tab.isNewTab = url.startsWith('file://') && url.endsWith('/new-tab.html');
+    if (tab.isNewTab) {
+      tab.favicon = pathToFileURL(path.join(__dirname, 'assets', 'nex-logo.png')).toString();
+    } else {
+      tab.favicon = null;
+    }
     addHistoryEntry(tab, url);
     sendState();
   });
@@ -486,7 +519,7 @@ function createWindow() {
     height: 820,
     minWidth: 720,
     minHeight: 480,
-    title: 'Nortbear',
+    title: 'Norton',
     backgroundColor: '#ffffff',
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
